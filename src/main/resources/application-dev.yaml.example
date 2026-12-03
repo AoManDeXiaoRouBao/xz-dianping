@@ -1,0 +1,27 @@
+# =====================================================================
+# 本地开发配置模板
+#
+# 用法：
+#   cp application-dev.yaml.example application-dev.yaml
+#   填写本机 MySQL / Redis 连接信息后，以 --spring.profiles.active=dev 启动
+#
+# 注意：application-dev.yaml 已被 .gitignore 忽略，请勿提交。
+#       若误将本模板改名为 .yaml 并提交，口令会进入 git 历史，需 reset 才能清除。
+# =====================================================================
+spring:
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/hmdp?useSSL=false&useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: root
+    password: 请填写本机数据库密码
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    database: 0
+    # 无密码则删除下面这行
+    # password: 请填写本机 Redis 密码
+
+logging:
+  level:
+    com.hmdp: debug

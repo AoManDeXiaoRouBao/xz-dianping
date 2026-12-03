@@ -1,0 +1,34 @@
+# 所有敏感项通过环境变量注入，默认值仅指向本机且不含口令，可直接公开
+server:
+  port: ${SERVER_PORT:8081}
+spring:
+  application:
+    name: hmdp
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:}
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: "jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DB:hmdp}?useSSL=false&useUnicode=true&characterEncoding=utf8&serverTimezone=UTC"
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:}
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    database: ${REDIS_DATABASE:0}
+    # 无密码时保持注释；有密码再取消注释
+    # password: ${REDIS_PASSWORD:}
+    lettuce:
+      pool:
+        max-active: 10
+        max-idle: 10
+        min-idle: 1
+        time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null
+mybatis-plus:
+  type-aliases-package: com.hmdp.entity
+logging:
+  level:
+    com.hmdp: debug
+  pattern:
+    dateformat: HH:mm:ss.SSS
